@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retarget demo - same gesture, two rigs</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b0e14;color:#dbe6ff;
+    font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:hidden}
+  canvas{display:block}
+  #hud{position:fixed;left:18px;top:16px;max-width:min(560px,70vw);pointer-events:none}
+  #hud h1{font-size:15px;margin:0 0 6px;letter-spacing:.02em;color:#fff}
+  #hud p{margin:0;color:#8fa3c8}
+  #legend{position:fixed;left:18px;bottom:18px;color:#8fa3c8;pointer-events:none}
+  #legend b{color:#6fa8ff}
+  #legend i{color:#f0a04b;font-style:normal}
+  #status{position:fixed;right:18px;bottom:18px;max-width:min(520px,60vw);color:#b9c9e6;
+    text-align:right;pointer-events:none}
+  #bar{position:fixed;left:50%;top:16px;transform:translateX(-50%);display:flex;gap:8px}
+  button{appearance:none;border:1px solid #2c3b5c;background:#111a2b;color:#dbe6ff;
+    padding:8px 14px;border-radius:8px;font:inherit;cursor:pointer}
+  button:hover{border-color:#4f6ea8;background:#16223a}
+  button:active{transform:translateY(1px)}
+</style>
+</head>
+<body>
+<div id="hud">
+  <h1>Same 20-frame gesture, two rigs</h1>
+  <p>Left: AvatarA (source action). Right: AvatarB, every bone renamed to the
+     <code>mixamorig:</code> form, driven by the baked action. Both clips are in
+     one GLB and share the same timing.</p>
+</div>
+<div id="bar">
+  <button id="waveA">Wave A</button>
+  <button id="waveB">Wave B</button>
+  <button id="both">Both</button>
+  <button id="reset">Reset</button>
+</div>
+<div id="legend">drag to orbit - <b>A</b> source rig - <i>B</i> renamed bones, baked</div>
+<div id="status">loading demo.glb...</div>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+<script type="module" src="./viewer.js"></script>
+</body>
+</html>
